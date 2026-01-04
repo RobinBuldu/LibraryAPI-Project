@@ -41,7 +41,7 @@ namespace LibraryApi.Controllers
             var book = await _context.Books.FindAsync(copy.BookId);
             if (book == null)
             {
-                return BadRequest("Geçersiz BookId. Böyle bir kitap yok.");
+                return BadRequest("Invalid BookId. No such book exists..");
             }
 
             _context.Copies.Add(copy);

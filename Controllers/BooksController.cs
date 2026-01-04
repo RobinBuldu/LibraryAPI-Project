@@ -47,7 +47,7 @@ namespace LibraryApi.Controllers
         public async Task<ActionResult<Book>> PostBook(BookCreateDto dto)
         {
             var author = await _context.Authors.FindAsync(dto.AuthorId);
-            if (author == null) return BadRequest("Geçersiz Yazar ID");
+            if (author == null) return BadRequest("Invalid Author ID");
 
             if (string.IsNullOrWhiteSpace(dto.Title)) return BadRequest();
             if (dto.Year < 0) return BadRequest();
